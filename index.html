@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cheyonleeka — Attention Arbitrage Engineer · Founder of Brambelle</title>
+  <meta name="description" content="Cheyonleeka — Attention Arbitrage Engineer, Full-Stack Growth Engineer, Designer & Founder of Brambelle. Based in Hangzhou." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,700&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter, sans-serif' font-weight='600' font-size='28' fill='white'%3Ecl%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./styles.css?v=26" />
+</head>
+<body>
+  <!-- =====================================================================
+       1. FIGMA CANVAS TRANSITION & LIVE BUILDING LOADER OVERLAY
+       Handles: (a) First-load Zoomed-out Live Building Assembly
+                (b) Zoomed-out 3-Artboard Figma Canvas Transitions (Home / Works / About)
+       ===================================================================== -->
+  <div id="canvas-stage" class="canvas-stage hidden" aria-hidden="true">
+    <!-- Top-right "People in this file" collaborator stack during canvas mode -->
+    <div class="canvas-people-bar">
+      <span class="people-dot" style="background:#5b7cfa" title="Linger">L</span>
+      <span class="people-dot" style="background:#f97316" title="Orbi">O</span>
+      <span class="people-dot" style="background:#9747ff" title="Brambelle">B</span>
+      <span class="people-more">+2</span>
+    </div>
+
+    <div class="canvas-viewport" id="canvas-viewport">
+      <!-- 3 Side-by-Side Figma Artboards (Home / Works / About) -->
+      <div class="artboard-row" id="artboard-row">
+        <!-- Artboard: Home -->
+        <div class="mini-artboard is-selected" data-board="home">
+          <div class="artboard-label">Home</div>
+          <div class="artboard-inner board-home-preview">
+            <img src="./assets/obj-keypad.png" class="ab-obj ab-keypad" alt="" />
+            <img src="./assets/obj-prism.png" class="ab-obj ab-prism" alt="" />
+            <img src="./assets/obj-berry.png" class="ab-obj ab-berry" alt="" />
+            <img src="./assets/obj-bot.png" class="ab-obj ab-bot" alt="" />
+            <img src="./assets/obj-camera.png" class="ab-obj ab-camera" alt="" />
+            <div class="ab-center-card">
+              <img src="./assets/avatar.jpg?v=4" class="ab-avatar" alt="" />
+              <div class="ab-name">Hi there, I’m <span class="ab-purple-box">cheyonleeka</span></div>
+              <div class="ab-pill-small">Currently at <strong>Tripo</strong></div>
+              <div class="ab-typing-head" id="ab-typing-head">I engineer attention and<br/>ship growth with AI.</div>
+              <div class="ab-lines"><span></span><span></span></div>
+              <div class="ab-btns" id="ab-btns">
+                <span class="ab-btn-w">Get in touch</span>
+                <span class="ab-btn-b">Works</span>
+              </div>
+            </div>
+          </div>
+          <i class="ab-h tl"></i><i class="ab-h tr"></i><i class="ab-h bl"></i><i class="ab-h br"></i>
+          <div class="artboard-dims" id="board-dims-home">1440 × 900</div>
+        </div>
+
+        <!-- Artboard: Works -->
+        <div class="mini-artboard" data-board="works">
+          <div class="artboard-label">Works</div>
+          <div class="artboard-inner board-works-preview">
+            <div class="ab-sub-head">Selected works &amp; launches</div>
+            <div class="ab-work-grid">
+              <div class="ab-wcard dark"><span>Simplex AI · 1M+ Views</span></div>
+              <div class="ab-wcard blue"><span>Ulupia AI · Orbi 4.5M+</span></div>
+              <div class="ab-wcard warm"><span>Brambelle · 5X+ ROAS</span></div>
+              <div class="ab-wcard light"><span>30+ YouTube · 10M+</span></div>
+            </div>
+          </div>
+          <i class="ab-h tl"></i><i class="ab-h tr"></i><i class="ab-h bl"></i><i class="ab-h br"></i>
+          <div class="artboard-dims">1440 × 900</div>
+        </div>
+
+        <!-- Artboard: About -->
+        <div class="mini-artboard" data-board="about">
+          <div class="artboard-label">About</div>
+          <div class="artboard-inner board-about-preview">
+            <div class="ab-sub-head">Design, finance &amp; AI growth</div>
+            <div class="ab-timeline">
+              <span>Simplex AI · Hangzhou</span>
+              <span>Ulupia AI · Shenzhen</span>
+              <span>JPMorgan · Shanghai</span>
+              <span>UC Berkeley · Sasaki 2× ASLA</span>
+            </div>
+          </div>
+          <i class="ab-h tl"></i><i class="ab-h tr"></i><i class="ab-h bl"></i><i class="ab-h br"></i>
+          <div class="artboard-dims">1440 × 900</div>
+        </div>
+      </div>
+
+      <!-- AI Collaborator Cursors inside Canvas Transition / Live Build -->
+      <div class="ai-cursor" id="ai-cur-1" style="--c:#5b7cfa">
+        <svg width="16" height="20" viewBox="0 0 18 22" fill="none"><path d="M1.5 1.5L16 11.2L9.2 12.6L6.4 19.5L1.5 1.5Z" fill="var(--c)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="ai-cursor-tag">Linger</span>
+      </div>
+      <div class="ai-cursor" id="ai-cur-2" style="--c:#f97316">
+        <svg width="16" height="20" viewBox="0 0 18 22" fill="none"><path d="M1.5 1.5L16 11.2L9.2 12.6L6.4 19.5L1.5 1.5Z" fill="var(--c)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="ai-cursor-tag">Orbi</span>
+      </div>
+      <div class="ai-cursor" id="ai-cur-3" style="--c:#9747ff">
+        <svg width="16" height="20" viewBox="0 0 18 22" fill="none"><path d="M1.5 1.5L16 11.2L9.2 12.6L6.4 19.5L1.5 1.5Z" fill="var(--c)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="ai-cursor-tag">Brambelle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. FIGMA "VARIABLES" THEME SWITCHER POPOVER (Top-Right Button / D key)
+       ===================================================================== -->
+  <div id="variables-panel" class="variables-panel hidden" aria-hidden="true">
+    <div class="var-head">
+      <span class="var-title">Variables</span>
+      <span class="var-sub">Theme · 2 modes</span>
+    </div>
+    <div class="var-table">
+      <div class="var-row var-cols">
+        <span>Name</span>
+        <span class="var-col-hdr" id="var-col-light">Light</span>
+        <span class="var-col-hdr" id="var-col-dark">Dark</span>
+      </div>
+      <div class="var-row">
+        <span class="mono">bg/canvas</span>
+        <span><i class="sw" style="background:#ffffff"></i>#FFFFFF</span>
+        <span><i class="sw" style="background:#0e0e10"></i>#0E0E10</span>
+      </div>
+      <div class="var-row">
+        <span class="mono">ink/primary</span>
+        <span><i class="sw" style="background:#141417"></i>#141417</span>
+        <span><i class="sw" style="background:#f4f4f6"></i>#F4F4F6</span>
+      </div>
+      <div class="var-row">
+        <span class="mono">accent/blue</span>
+        <span><i class="sw" style="background:#168aff"></i>#168AFF</span>
+        <span><i class="sw" style="background:#49a8ff"></i>#49A8FF</span>
+      </div>
+    </div>
+    <div class="var-cursor" id="var-cursor">
+      <svg width="16" height="20" viewBox="0 0 18 22" fill="none"><path d="M1.5 1.5L16 11.2L9.2 12.6L6.4 19.5L1.5 1.5Z" fill="#5b7cfa" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="ai-cursor-tag" style="background:#5b7cfa">Linger</span>
+    </div>
+  </div>
+
+  <!-- Top-Left Brand Wordmark: Classic Apple Garamond Bold Italic -->
+  <a href="#home" id="top-brand-logo" class="top-brand-logo" aria-label="Cheyonleeka — Back to Home">Cheyonleeka</a>
+
+  <!-- Top-Right Bar: Pure Andreas Vision Split `Book a call` + `(↗)` CTA -->
+  <div class="top-right-bar">
+    <a href="#contact" id="top-book-cta" class="book-cta" aria-label="Book a call">
+      <span class="book-cta__pill">Book a call</span>
+      <span class="book-cta__pill book-cta__round" aria-hidden="true">
+        <span class="arrow-swap">
+          <span class="arrow-slot arrow-primary">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+              <path d="M4.2 11.8L11.8 4.2M11.8 4.2H5.6M11.8 4.2V10.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="arrow-slot arrow-trail">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+              <path d="M4.2 11.8L11.8 4.2M11.8 4.2H5.6M11.8 4.2V10.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </span>
+    </a>
+  </div>
+
+  <!-- Global Ambient Collaborator Cursor (roams subtly & runs Agent Chaos) -->
+  <div id="chaos-cursors" class="chaos-cursors" aria-hidden="true"></div>
+
+  <!-- Global Toast Notification (e.g. Revert ⌘Z feedback) -->
+  <div id="sys-toast" class="sys-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       VIEW 1: HOME — Pure Minimal White Stage + 5 Draggable/Throwable 3D Objects
+       ===================================================================== -->
+  <section id="view-home" class="page-view is-active" aria-label="Home">
+    <div class="home-stage" id="home-stage">
+      <!-- 5 Interactive 3D Floating Objects (Figma Frame on Hover/Drag + Throw Inertia) -->
+      <div class="floating-objects" id="floating-objects">
+        <div class="float-wrap obj-keypad" data-depth="0.6" data-name="Keypad" data-bob-amp="6" data-bob-rot="2.2" data-bob-speed="0.85">
+          <div class="float-frame" aria-hidden="true">
+            <span class="ff-label">Keypad</span>
+            <i class="ff-h tl"></i><i class="ff-h tr"></i><i class="ff-h bl"></i><i class="ff-h br"></i>
+            <span class="ff-dims">138 × 138</span>
+          </div>
+          <img src="./assets/obj-keypad.png" class="float-obj" alt="Translucent mechanical keypad" draggable="false" />
+        </div>
+
+        <div class="float-wrap obj-prism" data-depth="0.9" data-name="Viral Prism" data-bob-amp="7" data-bob-rot="-2.6" data-bob-speed="0.72">
+          <div class="float-frame" aria-hidden="true">
+            <span class="ff-label">Viral Prism</span>
+            <i class="ff-h tl"></i><i class="ff-h tr"></i><i class="ff-h bl"></i><i class="ff-h br"></i>
+            <span class="ff-dims">104 × 104</span>
+          </div>
+          <img src="./assets/obj-prism.png" class="float-obj" alt="Glossy translucent jelly glass prism" draggable="false" />
+        </div>
+
+        <div class="float-wrap obj-berry" data-depth="0.5" data-name="Brambelle" data-bob-amp="6.5" data-bob-rot="2.8" data-bob-speed="0.78">
+          <div class="float-frame" aria-hidden="true">
+            <span class="ff-label">Brambelle</span>
+            <i class="ff-h tl"></i><i class="ff-h tr"></i><i class="ff-h bl"></i><i class="ff-h br"></i>
+            <span class="ff-dims">112 × 112</span>
+          </div>
+          <img src="./assets/obj-berry.png" class="float-obj" alt="Glossy bramble berry representing Brambelle" draggable="false" />
+        </div>
+
+        <div class="float-wrap obj-bot" data-depth="0.8" data-name="Linger AI" data-bob-amp="7.5" data-bob-rot="-2.1" data-bob-speed="0.92">
+          <div class="float-frame" aria-hidden="true">
+            <span class="ff-label">Linger AI</span>
+            <i class="ff-h tl"></i><i class="ff-h tr"></i><i class="ff-h bl"></i><i class="ff-h br"></i>
+            <span class="ff-dims">118 × 118</span>
+          </div>
+          <img src="./assets/obj-bot.png" class="float-obj" alt="Translucent jelly pixel AI agent mascot" draggable="false" />
+        </div>
+
+        <div class="float-wrap obj-camera" data-depth="0.7" data-name="Launch Film" data-bob-amp="5.5" data-bob-rot="1.8" data-bob-speed="0.68">
+          <div class="float-frame" aria-hidden="true">
+            <span class="ff-label">Launch Film</span>
+            <i class="ff-h tl"></i><i class="ff-h tr"></i><i class="ff-h bl"></i><i class="ff-h br"></i>
+            <span class="ff-dims">166 × 166</span>
+          </div>
+          <img src="./assets/obj-camera.png" class="float-obj" alt="Minimalist silver rangefinder camera" draggable="false" />
+        </div>
+      </div>
+
+      <!-- Centered Minimal Personal Intro Column (Exact Reference Anatomy) -->
+      <div class="home-card" id="home-card">
+        <div class="avatar-wrap">
+          <img src="./assets/avatar.jpg?v=4" alt="Cheyonleeka portrait" class="avatar-img" id="hero-avatar-img" />
+        </div>
+
+        <h1 class="intro-name-row">
+          <span class="intro-im">Hi there, I’m</span>
+          <span class="figma-name-box" id="figma-name-box">
+            <span class="figma-name-text" id="hero-name-text">cheyonleeka</span>
+            <i class="fh tl" aria-hidden="true"></i>
+            <i class="fh tr" aria-hidden="true"></i>
+            <i class="fh bl" aria-hidden="true"></i>
+            <i class="fh br" aria-hidden="true"></i>
+          </span>
+        </h1>
+
+        <div class="currently-row">
+          <span class="currently-label">Currently at</span>
+          <span class="currently-pill-wrap">
+            <a href="https://www.tripo3d.ai" target="_blank" rel="noopener noreferrer" class="currently-pill">
+              <img src="./assets/logos/tripo-tile.svg" class="tripo-logo" alt="Tripo logo" width="18" height="18" />
+              <span>Tripo</span>
+            </a>
+          </span>
+        </div>
+
+        <p class="intro-headline" id="hero-headline">
+          I engineer attention and<br />ship growth with AI.
+        </p>
+
+        <p class="intro-para" id="hero-para-1">
+          Full-stack growth engineer &amp; designer, based in Hangzhou. Left
+          <span class="berkeley-term" id="berkeley-term" tabindex="0" role="button" aria-label="UC Berkeley — click for graduation cap Easter egg">UC Berkeley</span>
+          to build in AI.
+        </p>
+
+        <p class="intro-para" id="hero-para-2">
+          I build launch films, GTM systems, AI products and viral distribution, end to end.
+        </p>
+
+        <div class="intro-actions" id="hero-actions">
+          <button type="button" id="btn-contact" class="pill-btn pill-white">Get in touch</button>
+          <button type="button" id="btn-goto-works" class="pill-btn pill-blue">Works</button>
+        </div>
+      </div>
+
+      <!-- Subtle scroll cue at bottom edge above dock -->
+      <a href="#globe-journey" class="scroll-cue" aria-label="Scroll down to view global journey">
+        <span>Scroll</span>
+        <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <!-- ===================================================================
+         SCROLL-DRIVEN PIXELATED SKY-BLUE EARTH GLOBE (Andreas Vision Style)
+         Guangzhou -> Boston -> Bay Area -> Shanghai -> Shenzhen -> Hangzhou
+         =================================================================== -->
+    <div id="globe-journey" class="globe-journey">
+      <div id="globe-sticky" class="globe-sticky">
+        <div class="globe-stage-pill" id="globe-stage-pill">Scroll to explore the journey</div>
+        <canvas id="earth-canvas" class="earth-canvas" aria-label="Interactive scroll-driven pixelated Earth globe showing Cheyonleeka's global journey"></canvas>
+
+        <!-- Manifesto Overlay (fades in smoothly as globe settles at top) -->
+        <div class="globe-copy" id="globe-copy">
+          <div class="globe-copy-left">
+            <h2 class="globe-heading">Built to move</h2>
+          </div>
+          <div class="globe-copy-right">
+            <p class="globe-text">
+              From Sasaki &amp; UC Berkeley to Shenzhen &amp; Hangzhou — I bridge award-winning spatial craft, finance rigor, and full-stack AI growth to engineer launches that travel across borders.
+            </p>
+            <button type="button" id="globe-works-cta" class="book-cta globe-cta-btn">
+              <span class="book-cta__pill">Explore works</span>
+              <span class="book-cta__pill book-cta__round" aria-hidden="true">
+                <span class="arrow-swap">
+                  <span class="arrow-slot arrow-primary">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                      <path d="M4.2 11.8L11.8 4.2M11.8 4.2H5.6M11.8 4.2V10.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="arrow-slot arrow-trail">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                      <path d="M4.2 11.8L11.8 4.2M11.8 4.2H5.6M11.8 4.2V10.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stepped Pixel-Dithered Sky-Blue to Page Exit Bridge -->
+    <canvas id="earth-exit-dither" class="earth-exit-dither" aria-hidden="true"></canvas>
+
+    <!-- Home Closing Frame Footer -->
+    <footer class="big-footer home-footer">
+      <div class="big-footer__frame">
+        <span class="big-footer__label">◇ Frame 12847</span>
+        <div class="big-footer__name">cheyonleeka</div>
+      </div>
+
+      <div class="socials">
+        <a href="mailto:cheyonleeka@gmail.com" class="glossy-icon" aria-label="Email" title="cheyonleeka@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        </a>
+        <a href="https://x.com/cheyonleeka" target="_blank" rel="noopener noreferrer" class="glossy-icon" aria-label="X / Twitter" title="@cheyonleeka on X">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/cheyonleeka" target="_blank" rel="noopener noreferrer" class="glossy-icon" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="https://brambelle.com" target="_blank" rel="noopener noreferrer" class="glossy-icon" aria-label="Brambelle" title="Brambelle Agency">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+
+      <div class="big-footer__legal">
+        <span>© 2026</span>
+        <button type="button" class="chaos-link-btn" id="btn-agent-chaos-home">Let the agents work unsupervised</button>
+      </div>
+
+      <!-- Monumental Diagonally-Hatched Geometric Fox Totem (Cheyonleeka Signature) -->
+      <div class="footer-fox-wrap" aria-hidden="true">
+        <div class="footer-fox-art">
+          <svg class="footer-fox-hatch-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="fox-hatch" width="5.2" height="5.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <animate attributeName="x" from="0" to="5.2" dur="2.6s" repeatCount="indefinite" />
+                <line x1="0" y1="0" x2="0" y2="5.2" class="footer-fox-line" stroke-width="2.15" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#fox-hatch)" />
+          </svg>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 2: WORKS — Selected Launches & Proof Signals + Agent Chaos Trigger
+       ===================================================================== -->
+  <section id="view-works" class="page-view" aria-label="Works" hidden>
+    <div class="subpage-container">
+      <header class="subpage-header">
+        <div class="subpage-eyebrow">SELECTED WORKS &amp; LAUNCHES</div>
+        <h2 class="subpage-title">Attention <span class="serif-italic">arbitrage</span> in practice.</h2>
+        <p class="subpage-lead">0-to-1 AI product launches, 1M+ &amp; 10M+ view storytelling, and full-stack growth systems.</p>
+      </header>
+
+      <div class="work-split">
+        <div class="featured-column" id="featured-work-list"></div>
+
+        <aside class="snapshots-column">
+          <div class="snapshots-head">
+            <span class="subpage-eyebrow">PROOF &amp; SIGNALS</span>
+            <span class="snapshots-count mono" id="snapshots-count">08 highlights</span>
+          </div>
+          <div class="snapshots-grid" id="snapshots-grid"></div>
+        </aside>
+      </div>
+
+      <!-- Quentin-style Playful Footer with "Let the agents work unsupervised" Easter Egg -->
+      <footer class="playful-footer">
+        <div class="pf-left">
+          <span class="pf-note">Built like a live Figma canvas · © 2026 cheyonleeka</span>
+        </div>
+        <div class="pf-actions">
+          <button type="button" class="pf-btn" id="btn-replay-build">↺ Replay live build</button>
+          <button type="button" class="pf-btn danger" id="btn-agent-chaos">⚡ Let the agents work unsupervised</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: ABOUT — Exact 1:1 quentinbrivet.fr/about/ Editorial Layout
+       Asymmetric 2-col grid: 165px left label + 400px centered content col
+       ===================================================================== -->
+  <section id="view-about" class="page-view" aria-label="About" hidden>
+    <div class="about">
+      <!-- 1. INTRO (empty 165px left + 400px right) -->
+      <div class="about__intro">
+        <div></div>
+        <div>
+          <img src="./assets/avatar.jpg?v=4" alt="Cheyonleeka" class="about__avatar" />
+          <h1 class="about__chip">About</h1>
+          <p class="about__claim">
+            Attention Arbitrage <span class="hdash" tabindex="0" data-tip="Human double dash">—</span> Growth &amp; AI.
+          </p>
+          <p class="about__lede">
+            I engineer attention and full-stack growth systems, bridging visual craft, sharp positioning, and the code that turns launches into momentum.
+          </p>
+          <p class="about__lede">
+            I started in urban design at Harvard and MIT firms (winning 2 ASLA Awards at Sasaki), pivoted into STEM at UC Berkeley and equity research at JPMorgan, then dropped out to go all-in on AI.
+          </p>
+          <p class="about__lede">
+            Along the way, I’ve built 30+ YouTube channels (10M+ single video), led 0-to-1 viral launches for AI startups, and run Brambelle as a boutique studio for launch films and growth.
+          </p>
+          <button type="button" id="about-email-btn" class="pill-btn pill-white about__email-cta">
+            cheyonleeka@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. NOW (165px label + 400px live Hangzhou status card + pop-out 3D icons) -->
+      <section class="about__row now-row">
+        <h2 class="about__label">Now</h2>
+        <div class="now-wrap" tabindex="0">
+          <div class="now-pops" aria-hidden="true">
+            <img src="./assets/obj-prism.png" class="now-pop-obj npo-1" alt="" />
+            <img src="./assets/obj-berry.png" class="now-pop-obj npo-2" alt="" />
+            <img src="./assets/obj-bot.png" class="now-pop-obj npo-3" alt="" />
+          </div>
+          <div class="now-card-q">
+            <div class="now-head-q">
+              <div class="now-who">
+                <img src="./assets/avatar.jpg?v=4" alt="Cheyonleeka" class="now-ava" />
+                <span class="now-dot-q" aria-hidden="true"></span>
+              </div>
+              <div class="now-state-q">
+                <b>Online</b>
+                <span>Scaling growth at Tripo</span>
+              </div>
+              <div class="now-clock-q mono" id="about-hz-clock">--:--</div>
+            </div>
+            <div class="now-body-q">
+              <div class="now-where"><b>Based in Hangzhou</b>, China</div>
+              <div class="now-meta-line">🌐 English · Cantonese &amp; Mandarin · ISTJ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MY TOOLKIT (Exact 300×220px macOS Blue Interactive Folder fanning 7 items) -->
+      <section class="about__row about__toolkit">
+        <h2 class="about__label">My toolkit</h2>
+        <div class="q-folder" id="toolkit-folder" tabindex="0" role="button" aria-label="Toolkit folder — hover or click to fan out 7 tools">
+          <div class="q-folder__back"></div>
+          <div class="q-folder__items" aria-hidden="true">
+            <figure class="q-folder__item" style="--x:-192px;--y:-8px;--r:-15deg;--w:74px;--d:0ms">
+              <figcaption>Figma</figcaption>
+              <img src="./assets/obj-prism.png" alt="" />
+            </figure>
+            <figure class="q-folder__item" style="--x:-128px;--y:-26px;--r:-10deg;--w:80px;--d:30ms">
+              <figcaption>AI Agents</figcaption>
+              <img src="./assets/obj-bot.png" alt="" />
+            </figure>
+            <figure class="q-folder__item" style="--x:-64px;--y:-38px;--r:-4deg;--w:84px;--d:60ms">
+              <figcaption>Code &amp; GTM</figcaption>
+              <img src="./assets/obj-keypad.png" alt="" />
+            </figure>
+            <figure class="q-folder__item" style="--x:0px;--y:-44px;--r:0deg;--w:86px;--d:90ms">
+              <figcaption>Launch Film</figcaption>
+              <img src="./assets/obj-camera.png" alt="" />
+            </figure>
+            <figure class="q-folder__item" style="--x:64px;--y:-38px;--r:4deg;--w:76px;--d:120ms">
+              <figcaption>Brambelle</figcaption>
+              <img src="./assets/obj-berry.png" alt="" />
+            </figure>
+            <figure class="q-folder__item q-folder__badge-item" style="--x:128px;--y:-26px;--r:10deg;--w:72px;--d:150ms">
+              <figcaption>SEO / GEO</figcaption>
+              <div class="tool-tile" style="background:linear-gradient(135deg,#10b981,#047857)">100</div>
+            </figure>
+            <figure class="q-folder__item q-folder__badge-item" style="--x:192px;--y:-8px;--r:15deg;--w:72px;--d:180ms">
+              <figcaption>Meta Ads</figcaption>
+              <div class="tool-tile" style="background:linear-gradient(135deg,#168aff,#1235ae)">5X+</div>
+            </figure>
+          </div>
+          <div class="q-folder__front">
+            <span class="q-folder__name">Toolkit</span>
+            <span class="q-folder__count">7 items</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EXPERIENCE (4-col hairline leader list) -->
+      <section class="about__row about__xp">
+        <h2 class="about__label">Experience</h2>
+        <ol class="xp" id="exp-list"></ol>
+      </section>
+
+      <!-- 5. EDUCATION (4-col hairline leader list) -->
+      <section class="about__row about__edu">
+        <h2 class="about__label">Education</h2>
+        <ol class="xp" id="edu-list"></ol>
+      </section>
+
+      <!-- 6. OFF THE CLOCK (16px/2 with pop-out 3D objects on hover) -->
+      <section class="about__row offc">
+        <h2 class="about__label">Off the clock</h2>
+        <p class="offc__text">
+          When I’m not engineering launches, you’ll find me experimenting with
+          <span class="offc__word offc__down" tabindex="0">home cooking<img src="./assets/obj-berry.png" alt="" /></span>,
+          dissecting viral
+          <span class="offc__word" tabindex="0">launch films<img src="./assets/obj-camera.png" alt="" /></span>,
+          or sketching spatial
+          <span class="offc__word" tabindex="0">design craft<img src="./assets/obj-prism.png" alt="" /></span>.
+        </p>
+      </section>
+
+      <!-- 7. TEAM (Single-column 400px card stack + cursor-tracking blob eyes) -->
+      <section class="about__row about__team">
+        <h2 class="about__label">Team</h2>
+        <div class="q-team">
+          <div class="q-team__card is-human">
+            <img src="./assets/avatar.jpg?v=4" alt="Cheyonleeka" class="q-team__avatar" />
+            <div class="q-team__who">
+              <span class="q-team__name">Cheyonleeka</span>
+              <span class="q-team__role">Founder · Growth &amp; Design</span>
+            </div>
+            <span class="q-team__spec">Human</span>
+            <p class="q-team__stat">Attention arbitrage, full-stack GTM engineering, positioning, and final frame creative direction.</p>
+          </div>
+
+          <div class="q-team__card" style="--c:#168aff">
+            <div class="q-team__blob">
+              <svg viewBox="0 0 64 64" width="44" height="44">
+                <rect x="6" y="8" width="52" height="48" rx="22" fill="#168aff"/>
+                <circle cx="23" cy="30" r="6.5" fill="#fff"/>
+                <circle cx="41" cy="30" r="6.5" fill="#fff"/>
+                <circle class="eye-pupil" cx="23" cy="30" r="3" fill="#0d0d0d"/>
+                <circle class="eye-pupil" cx="41" cy="30" r="3" fill="#0d0d0d"/>
+              </svg>
+            </div>
+            <div class="q-team__who">
+              <span class="q-team__name">Linger</span>
+              <span class="q-team__role">Local Personal Agent</span>
+            </div>
+            <span class="q-team__spec">GTM Infra</span>
+            <p class="q-team__stat">Monitors launch velocity, automates cross-platform research, and keeps attribution sharp.</p>
+          </div>
+
+          <div class="q-team__card" style="--c:#f97316">
+            <div class="q-team__blob">
+              <svg viewBox="0 0 64 64" width="44" height="44">
+                <rect x="6" y="8" width="52" height="48" rx="22" fill="#f97316"/>
+                <circle cx="23" cy="30" r="6.5" fill="#fff"/>
+                <circle cx="41" cy="30" r="6.5" fill="#fff"/>
+                <circle class="eye-pupil" cx="23" cy="30" r="3" fill="#0d0d0d"/>
+                <circle class="eye-pupil" cx="41" cy="30" r="3" fill="#0d0d0d"/>
+              </svg>
+            </div>
+            <div class="q-team__who">
+              <span class="q-team__name">Orbi</span>
+              <span class="q-team__role">Creative Scout</span>
+            </div>
+            <span class="q-team__spec">Storytelling</span>
+            <p class="q-team__stat">Deconstructs 10M+ view hooks, pacing rhythms, and concept films before a single ad dollar runs.</p>
+          </div>
+
+          <div class="q-team__card" style="--c:#9747ff">
+            <div class="q-team__blob">
+              <svg viewBox="0 0 64 64" width="44" height="44">
+                <rect x="6" y="8" width="52" height="48" rx="22" fill="#9747ff"/>
+                <circle cx="23" cy="30" r="6.5" fill="#fff"/>
+                <circle cx="41" cy="30" r="6.5" fill="#fff"/>
+                <circle class="eye-pupil" cx="23" cy="30" r="3" fill="#0d0d0d"/>
+                <circle class="eye-pupil" cx="41" cy="30" r="3" fill="#0d0d0d"/>
+              </svg>
+            </div>
+            <div class="q-team__who">
+              <span class="q-team__name">Brambelle</span>
+              <span class="q-team__role">Boutique Growth Studio</span>
+            </div>
+            <span class="q-team__spec">5X+ ROAS</span>
+            <p class="q-team__stat">Pairs launch films with paid acquisition and SEO/GEO flywheels for high-velocity AI teams.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8. GIANT FULL-BLEED FIGMA FRAME FOOTER (Exact Quentin .big-footer) -->
+    <footer class="big-footer">
+      <div class="big-footer__frame">
+        <span class="big-footer__label">◇ Frame 12847</span>
+        <div class="big-footer__name">cheyonleeka</div>
+      </div>
+
+      <div class="socials">
+        <a href="mailto:cheyonleeka@gmail.com" class="glossy-icon" aria-label="Email" title="cheyonleeka@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        </a>
+        <a href="https://x.com/cheyonleeka" target="_blank" rel="noopener noreferrer" class="glossy-icon" aria-label="X / Twitter" title="@cheyonleeka on X">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/cheyonleeka" target="_blank" rel="noopener noreferrer" class="glossy-icon" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="https://brambelle.com" target="_blank" rel="noopener noreferrer" class="glossy-icon" aria-label="Brambelle" title="Brambelle Agency">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+
+      <div class="big-footer__legal">
+        <span>© 2026</span>
+        <button type="button" class="chaos-link-btn" id="btn-agent-chaos-about">Let the agents work unsupervised</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       BOTTOM FLOATING DARK PILL DOCK + AGENT CHAOS REVERT BAR
+       ===================================================================== -->
+  <nav class="quentin-dock" id="quentin-dock" role="navigation" aria-label="Primary navigation">
+    <div class="dock-nav-group" id="dock-nav-group">
+      <span class="dock-slider" id="dock-slider" aria-hidden="true"></span>
+      <button type="button" class="qdock-tab is-active" data-view="home">Home</button>
+      <button type="button" class="qdock-tab" data-view="works">Works</button>
+      <button type="button" class="qdock-tab" data-view="about">About</button>
+    </div>
+
+    <span class="dock-sep" aria-hidden="true"></span>
+
+    <button type="button" id="theme-toggle" class="dock-theme-btn" aria-label="Toggle light or dark mode (D)" title="Switch Light / Dark (D)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Agent Chaos Off-Script Revert Bar (replaces dock during chaos) -->
+  <div id="chaos-bar" class="chaos-bar hidden" role="alertdialog" aria-label="Your agents are off-script">
+    <span class="chaos-status" id="chaos-status">The agents are cooking…</span>
+    <button type="button" id="btn-revert-chaos" class="chaos-revert-btn hidden">
+      <span>Revert to last version</span>
+      <kbd>⌘Z</kbd>
+    </button>
+  </div>
+
+  <!-- Contact Modal ("Get in touch") -->
+  <div id="contact-modal" class="reader-modal hidden" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="modal-backdrop" data-close-modal="contact"></div>
+    <div class="modal-card compact">
+      <div class="modal-top">
+        <span class="modal-meta mono">GET IN TOUCH</span>
+        <button type="button" class="circle-btn small" data-close-modal="contact" aria-label="Close">×</button>
+      </div>
+      <h3 class="modal-title" id="contact-title">Let’s build something <span class="serif-italic">unmistakable</span>.</h3>
+      <p class="contact-sub">Available for AI launch films, full-stack GTM, and boutique growth sprints via Brambelle.</p>
+
+      <div class="contact-rows">
+        <button type="button" id="copy-email-btn" class="contact-row">
+          <span class="contact-row-label">Email</span>
+          <strong class="mono">cheyonleeka@gmail.com</strong>
+          <span class="copy-badge" id="copy-badge">Copy</span>
+        </button>
+        <a href="https://brambelle.com" target="_blank" rel="noopener noreferrer" class="contact-row">
+          <span class="contact-row-label">Agency</span>
+          <strong>brambelle.com</strong>
+          <span class="copy-badge">Visit ↗</span>
+        </a>
+        <div class="contact-row static">
+          <span class="contact-row-label">WeChat / WhatsApp / Socials</span>
+          <strong class="mono">@cheyonleeka</strong>
+          <span class="copy-badge">All socials</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reader Modal (for Taste Notes & Proof Signals) -->
+  <div id="reader-modal" class="reader-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal="reader"></div>
+    <article class="modal-card">
+      <div class="modal-top">
+        <span class="modal-meta mono" id="modal-meta">NOTE 15</span>
+        <button type="button" class="circle-btn small" data-close-modal="reader" aria-label="Close">×</button>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-body" id="modal-body"></div>
+    </article>
+  </div>
+
+  <script type="module" src="./app.js?v=25"></script>
+</body>
+</html>
