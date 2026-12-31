@@ -138,6 +138,14 @@ function applyViewDOM(viewName) {
 
   updateDockSlider();
   window.scrollTo({ top: 0, behavior: "instant" });
+  if (typeof window.gtag === "function") {
+    const viewPath = viewName === "home" ? "/" : `/${viewName}`;
+    window.gtag("event", "page_view", {
+      page_title: `cheyonleeka — ${viewName}`,
+      page_location: `${window.location.origin}${viewPath}`,
+      page_path: viewPath,
+    });
+  }
   if (viewName === "home" && window.__refreshGlobe) {
     requestAnimationFrame(() => window.__refreshGlobe());
   }
@@ -534,7 +542,12 @@ function revertAgentChaos() {
    ========================================================================== */
 function bindHeroButtons() {
   document.getElementById("btn-goto-works")?.addEventListener("click", () => transitionToView("works"));
-  document.getElementById("btn-contact")?.addEventListener("click", () => openModalById("contact-modal"));
+  document.getElementById("btn-contact")?.addEventListener("click", () => {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "contact_open", { source: "hero_get_in_touch" });
+    }
+    openModalById("contact-modal");
+  });
 }
 
 function initNavigation() {
